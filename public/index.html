@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Соцсеть и Чат</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Pulse</div>
+    <nav class="nav" id="mainNav" style="display:none;">
+      <button class="nav-btn active" data-tab="feed">Рекомендации</button>
+      <button class="nav-btn" data-tab="search">Поиск</button>
+      <button class="nav-btn" data-tab="chat">Чат</button>
+      <button class="nav-btn" data-tab="profile">Профиль</button>
+    </nav>
+    <div id="authHeader"></div>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="card auth-box">
+      <div class="tabs-row">
+        <button id="showLoginBtn" class="active">Вход</button>
+        <button id="showRegBtn">Регистрация</button>
+      </div>
+      <form id="authForm">
+        <input type="text" id="authUser" placeholder="@username (минимум 4 символа)" required />
+        <input type="text" id="authName" placeholder="Отображаемый ник (необязательно)" style="display:none;" />
+        <input type="password" id="authPass" placeholder="Пароль" required />
+        <div id="authError" class="error"></div>
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Войти</button>
+      </form>
+    </section>
+
+    <div id="appContent" style="display:none;">
+      <section id="tab-feed" class="tab-view">
+        <div class="card">
+          <h3>Новый пост</h3>
+          <textarea id="postInput" rows="3" placeholder="Что нового?"></textarea>
+          <button id="publishPostBtn" class="btn-primary">Опубликовать</button>
+        </div>
+        <div id="feedList"></div>
+      </section>
+
+      <section id="tab-search" class="tab-view" style="display:none;">
+        <div class="card">
+          <input type="text" id="searchInput" placeholder="Поиск по @юзернейму или нику (оставьте пустым для списка всех)..." />
+        </div>
+        <div id="usersList"></div>
+      </section>
+
+      <section id="tab-chat" class="tab-view" style="display:none;">
+        <div class="chat-layout card">
+          <div class="chat-sidebar" id="chatDialogs"></div>
+          <div class="chat-main">
+            <div class="chat-header" id="chatPeerHeader">Выберите собеседника во вкладке «Поиск» или слева</div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-input-row" id="chatForm" style="display:none;">
+              <input type="text" id="chatInput" placeholder="Написать сообщение..." required />
+              <button type="submit" class="btn-primary">Отправить</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-profile" class="tab-view" style="display:none;">
+        <div class="card profile-preview">
+          <div class="banner" id="prevBanner"></div>
+          <div class="profile-info">
+            <img id="prevAvatar" class="avatar-lg" src="" alt="" />
+            <div>
+              <h2 id="prevName"></h2>
+              <div class="muted" id="prevUsername"></div>
+              <p id="prevBio"></p>
+            </div>
+          </div>
+        </div>
+
+        <form id="profileForm" class="card">
+          <h3>Редактировать профиль</h3>
+          <label>Никнейм</label>
+          <input type="text" id="editName" required />
+          <label>Ссылка на аватарку (URL картинки)</label>
+          <input type="text" id="editAvatar" placeholder="https://..." />
+          <label>Ссылка на баннер (URL картинки)</label>
+          <input type="text" id="editBanner" placeholder="https://..." />
+          <label>Описание профиля (био)</label>
+          <textarea id="editBio" rows="3"></textarea>
+          <label class="checkbox-row">
+            <input type="checkbox" id="editDmOpen" />
+            Разрешить другим писать мне в личные сообщения
+          </label>
+          <button type="submit" class="btn-primary">Сохранить изменения</button>
+          <span id="profileMsg" class="ok-msg"></span>
+        </form>
+      </section>
+    </div>
+
+    <div id="userModal" class="modal" style="display:none;">
+      <div class="modal-card card">
+        <div class="banner" id="modalBanner"></div>
+        <div class="profile-info">
+          <img id="modalAvatar" class="avatar-lg" src="" alt="" />
+          <div>
+            <h2 id="modalName"></h2>
+            <div class="muted" id="modalUsername"></div>
+            <p id="modalBio"></p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="modalWriteBtn" class="btn-primary">Написать сообщение</button>
+          <button id="modalCloseBtn" class="btn-secondary">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
